@@ -46,7 +46,7 @@ Teams evaluating **RAG chatbots**, **AI agents**, **LangChain**, and **LangGraph
 ```mermaid
 flowchart LR
   User["Host Webpage / Browser"] --> App["RAG Studio SPA (SolidJS + Ark UI + PandaCSS + Paraglide)"]
-  User --> Widget["Shadow DOM Widget (<rag-assistant-widget> · 19 kB gz)"]
+  User --> Widget["Shadow DOM Widget (rag-assistant-widget · 19 kB gz)"]
   App --> Engine["Hybrid RAG Engine (Bilingual Tokenizer + BM25 + TF-IDF Cosine)"]
   Widget --> Engine
   Engine --> Local["Zero-Config Browser Agent & LangChain Case Engine"]
