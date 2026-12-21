@@ -1,0 +1,37 @@
+{
+  "name": "rag-studio-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "panda codegen",
+    "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy globalVariable baseLocale",
+    "dev": "vite",
+    "build": "bun run i18n:compile && panda codegen && vite build",
+    "build:widget": "bun run i18n:compile && panda codegen && vite build --config vite.widget.config.ts",
+    "build:all": "bun run build && bun run build:widget",
+    "build:vercel": "bun run build:all && mkdir -p dist/widget && cp dist-widget/rag-widget.js dist-widget/rag-widget.iife.js dist/widget/",
+    "preview": "vite preview",
+    "typecheck": "bun run i18n:compile && tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.147",
+    "@ai-sdk/openai": "^4.0.142",
+    "@ark-ui/solid": "^5.40.3",
+    "ai": "^7.1.16",
+    "lucide-solid": "^1.94.0",
+    "solid-js": "^1.9.21",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@inlang/paraglide-js": "^3.5.1",
+    "@pandacss/dev": "^2.7.0",
+    "@pandacss/preset-base": "^2.7.0",
+    "@pandacss/preset-panda": "^2.7.0",
+    "@types/bun": "^1.5.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vite-plugin-solid": "^2.11.17"
+  }
+}
